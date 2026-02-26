@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Your Own Adventure</title>
+   <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <div id="story-box">
+    <p id="scene-text"></p>
+    <div id="choices"></div>
+    <button id="restart-btn" onclick="goToScene('start')">↩ Start over</button>
+  </div>
+
+  <script>
+
+    // ─────────────────────────────────────────
+    // THE STORY — each scene has:
+    //   text:    what the reader sees
+    //   choices: an array of buttons
+    //            each choice has a "label" and a "next" scene key
+    // ─────────────────────────────────────────
+
+    let story = {
+
+      start: {
+        text: "Let's go on a fortune hunt. Pick a number, 1 or 2!",
+        choices: [
+          { label: "1", next: "river" },
+          { label: "2",      next: "dark-forest" }
+        ]
+      },
+
+      river: {
+        text: "A dubious friend may be an enemy in camouflage. Continue for your next fortune.",
+        choices: [
+          { label: "Another one",        next: "house" },
+          { label: "A good one",   next: "village" }
+        ]
+      },
+
+      "dark-forest": {
+        text: "A feather in the hand is better than a bird in the air.",
+        choices: [
+          { label: "Another one",          next: "door" },
+          { label: "A good one",      next: "start" }
+        ]
+      },
+
+      house: {
+        text: "A golden egg of opportunity falls into your lap this month.",
+        choices: [
+          { label: "Maybe another one",  next: "end-map" },
+          { label: "One more",  next: "end-key" }
+        ]
+      },
+
+      village: {
+        text: "A good time to finish up old tasks.",
+        choices: [
+          { label: "Let's continue with the good fortune",    next: "end-village" },
+          { label: "I have almost had enough",     next: "start" }
+        ]
+      },
+
+      door: {
+        text: "Depart not from the path which fate has you assigned.",
+        choices: [
+          { label: "I promise, this is the last Fortune!",  next: "end-door" }
+        ]
+      },
+
+      // ── ENDINGS ──
+
+      "end-map": {
+        text: "Don’t be afraid to admit when you need a break.",
+        choices: [],
+        ending: true
+      },
+
+      "end-key": {
+        text: "Have a beautiful day.",
+        choices: [],
+        ending: true
+      },
+
+      "end-village": {
+        text: "Let the world be filled with tranquility and goodwill.",
+        choices: [],
+        ending: true
+      },
+
+      "end-door": {
+        text: "Meditation with an old enemy is advised.",
+        choices: [],
+        ending: true
+      }
+
+    };
+
+    // ─────────────────────────────────────────
+    // ENGINE — this reads the story object
+    // and builds the page for any scene
+    // ─────────────────────────────────────────
+
+    function goToScene(sceneKey) {
+
+      // Step 1: Look up the current scene using its key
+      let scene = story[sceneKey];
+
+      // Step 2: Show the scene text
+      document.getElementById("scene-text").textContent = scene.text;
+
+      // Step 3: Clear old buttons
+      let choicesBox = document.getElementById("choices");
+      choicesBox.innerHTML = "";
+
+      // Step 4: Create a button for each choice
+      for (let i = 0; i < scene.choices.length; i++) {
+
+        let choice = scene.choices[i]; // grab one choice
+
+        let btn = document.createElement("button"); // make a button
+        btn.textContent = choice.label;             // label it
+
+        // When clicked, go to the next scene
+        btn.onclick = function() {
+          goToScene(choice.next);
+        };
+
+        choicesBox.appendChild(btn); // add it to the page
+      }
+
+      // Step 5: If this is an ending, show the restart button
+      if (scene.ending) {
+        document.getElementById("restart-btn").style.display = "block";
+      } else {
+        document.getElementById("restart-btn").style.display = "none";
+      }
+
+    }
+
+    // Start the story on page load
+    goToScene("start");
+
+  </script>
+
+</body>
+</html>

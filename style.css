@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+
+  body {
+    background: white;
+    background-image: url("Fortune_cookies.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: black;
+    font-family: "Comic Relief", cursive;
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  #scene-text {
+    font-size: 30px;
+    line-height: 1;
+    margin-bottom: 50px;
+    color: rgb(255, 46, 46);
+    border: 1px solid rgb(255, 140, 32);
+    border-style: dashed;
+    padding: 16px 16px;
+    background: rgba(255, 255, 255, 0.522);
+    border-radius: 40px;
+      text-align: center;
+    
+  }
+
+  #scene-text:hover {
+animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-5px); }
+  50%  { transform: translateX(5px); }
+  75%  { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+  #choices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  button {
+    background: rgb(255, 46, 46);
+    border: 1px solid rgb(255, 140, 32);
+    border-style: dotted;
+    color: rgb(133, 0, 0);
+    padding: 20px 16px;
+    font-size: 80px;
+    line-height: 1;
+    font-family: "Comic Relief", cursive;
+    cursor: pointer;
+    align-items: center;
+    border-radius: 40px;
+    transition: transform 0.3s ease;
+  }
+
+  button:hover {
+    background: rgb(255, 211, 78);
+    color: rgb(255, 72, 72);
+    transform: scale(1.5);
+  }
+
+  #restart-btn {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 16px;
+    text-align: center;
+
+  }
